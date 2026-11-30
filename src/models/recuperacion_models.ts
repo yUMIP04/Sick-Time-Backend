@@ -13,7 +13,7 @@ async function VerificarExistenciaCodigo(id_usuario:number, codigo:string) {
 
         if(consulta.rows.length === 0){
 
-            console.log("El codigo invalido o usado.");
+            console.log("El codigo es invalido o usado.");
 
             return false;
 
@@ -25,6 +25,7 @@ async function VerificarExistenciaCodigo(id_usuario:number, codigo:string) {
     }catch(e){
 
         console.log(`❌ Hubo un error al verificar existencia del codigo: ${e}`);
+        throw e;
 
     }finally{
 
@@ -36,13 +37,15 @@ async function VerificarExistenciaCodigo(id_usuario:number, codigo:string) {
 
 /*🌟 Guardar el codigo */
 
-async function Save_Code(id_usuario : number, codigo:string) {
+async function Save_Code(id_usuario:number, codigo:string) {
 
     try{
 
         const consulta = await pool.query("INSERT INTO codigos_recuperacion (id_usuario, codigo, expira_en) VALUES($1, $2, NOW() + INTERVAL '15 minutes' ) RETURNING * ", [id_usuario, codigo]);
 
-        const consulta_eliminarCodigo = await pool.query("UPDATE codigos_recuperacion SET");
+        const consulta_eliminarCodigo = await pool.query("UPDATE codigos_recuperacion SET usado = TRUE WHERE id_usuario = $1 AND usado=FALSE", [id_usuario]);
+
+        
 
     }catch(e){
 
