@@ -34,6 +34,8 @@ async function VerificarExistenciaCodigo(id_usuario:number, codigo:string) {
     }
 }
 
+export {VerificarExistenciaCodigo};
+
 
 /*🌟 Guardar el codigo */
 
@@ -41,15 +43,27 @@ async function Save_Code(id_usuario:number, codigo:string) {
 
     try{
 
+        const consulta_eliminarCodigo = await pool.query("UPDATE codigos_recuperacion SET usado = TRUE WHERE id_usuario = $1 AND usado=FALSE", [id_usuario]);
         const consulta = await pool.query("INSERT INTO codigos_recuperacion (id_usuario, codigo, expira_en) VALUES($1, $2, NOW() + INTERVAL '15 minutes' ) RETURNING * ", [id_usuario, codigo]);
 
-        const consulta_eliminarCodigo = await pool.query("UPDATE codigos_recuperacion SET usado = TRUE WHERE id_usuario = $1 AND usado=FALSE", [id_usuario]);
+            if(consulta){
 
-        
+                console.log("Guardando codigo nuevo que haya pedido el usuario");
+
+                if(consulta_eliminarCodigo){
+
+                    console.log("Todos los codigos han pasado a 'TRUE' ");
+                }
+
+                 return consulta.rows[0];
+            }
+       
 
     }catch(e){
 
         console.error(`Hubo un error al Guardar el codigo en la BD: ${e}`);
+
+        throw e;
 
     }finally {
 
@@ -57,8 +71,39 @@ async function Save_Code(id_usuario:number, codigo:string) {
     }
 }
 
+export {Save_Code};
+
 /*🌟 Actualizar el codigo */
 
-async function Actualizar_Codigo(id_usuario:number, codigo:number) {
+async function Actualizar_Codigo(id_usuario:number, codigo:string) {
+
+    try{
+
+        const consulta = await pool.query("UPDATE codigos_recuperacion SET usado = TRUE WHERE id_usuario = $1 AND codigo = $2 ", [id_usuario, codigo]);
+
+        if(consulta.rowCount && consulta.rowCount > 0){
+
+            console.log(`El codigo ${codigo} fue quemado y no se puede utilizar mas`);
+
+            return true;
+        
+        } else{
+
+            console.log(`Hubo un error con el codigo: ${codigo}`);
+
+            return false;
+        }
+
+    }catch(e){
+
+        console.error(`Hubo un error al usar la funcion 'Actualizar Codigo': ${e}`);
+        throw e;
+
+    }finally{
+
+        console.log("Final de la ejecucion de Acutualizar codigo");
+    }
     
 }
+
+export {Actualizar_Codigo};
