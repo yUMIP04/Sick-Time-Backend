@@ -14,7 +14,7 @@ const transporter = nodemailer.createTransport({
         pass: process.env.EMAIL_PASS
     }
 
-}) 
+});
 
 /*🌟 Verificacion del transporte */
 
@@ -65,4 +65,4 @@ async function SendMessage(correo:string, nombre_user:string, codigo:string) {
     
 }
 
-await SendMessage("laneyvictoria544@gmail.com", "Luna", "12345");
+export {SendMessage};
