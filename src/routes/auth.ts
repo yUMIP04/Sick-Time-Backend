@@ -6,7 +6,6 @@ import { Crear_Usuario } from "../models/usuario_models.ts";
 import { Buscar_Usuario } from "../models/usuario_models.ts";
 import bcrypt from 'bcrypt';
 import cors from 'cors';
-import { json } from "node:stream/consumers";
 
 dotenv.config();
 const app = express();
