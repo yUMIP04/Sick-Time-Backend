@@ -3,7 +3,43 @@ import pool from "../config/connect_SQL.ts"
 
 configDotenv();
 
-/*🌟 Verificar existencia del correo */
+/*🌟 Correo existente */
+
+async function VerificarCorreo(correo:string) {
+
+    try{
+
+        const consulta = await pool.query('SELECT nombre, apellidos, correo FROM usuarios WHERE correo = $1 ',[correo]); 
+
+        if(consulta.rows.length > 0){
+
+            console.log(`Se encontro una coincidencia: ${consulta.rows[0].correo}`);
+
+            return consulta.rows[0];
+
+        } else {
+
+            return false;
+
+        }
+
+    }catch(e){
+
+        console.error(`❌ Hubo un error al buscar el correo en la BD: ${e}`);
+        throw e;
+
+    }finally{
+        
+        console.log("Termino el proceso para buscar el correo en la BD");
+    }
+    
+}
+
+await VerificarCorreo("kotonoha459@gmail.com");
+
+export {VerificarCorreo};
+
+/*🌟 Verificar existencia del codigo */
 
 async function VerificarExistenciaCodigo(id_usuario:number, codigo:string) {
 
