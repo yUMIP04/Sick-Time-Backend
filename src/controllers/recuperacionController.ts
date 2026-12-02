@@ -17,6 +17,21 @@ app.post("/solicitarCodigo", async (req, res) => {
 
         const correo = req.body;
 
+        const verificar_correo = await VerificarCorreo(correo);
+
+        if(!verificar_correo){
+
+            console.log("No hubo ninguna coincidencia con el correo: " , correo);
+        
+        } else{
+
+            console.log("🥳 El correo fue eoncontrado en la BD.");
+
+            console.log("Creando y mandando tu codigo ...");
+
+            
+        }
+
         
     }catch(e){
 

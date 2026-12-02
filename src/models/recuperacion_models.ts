@@ -9,11 +9,10 @@ async function VerificarCorreo(correo:string) {
 
     try{
 
-        const consulta = await pool.query('SELECT nombre, apellidos, correo FROM usuarios WHERE correo = $1 ',[correo]); 
+        const consulta = await pool.query('SELECT id_usuario, nombre, apellidos, correo FROM usuarios WHERE correo = $1 ',[correo]); 
 
         if(consulta.rows.length > 0){
 
-            console.log(`Se encontro una coincidencia: ${consulta.rows[0].correo}`);
 
             return consulta.rows[0];
 
@@ -34,8 +33,6 @@ async function VerificarCorreo(correo:string) {
     }
     
 }
-
-await VerificarCorreo("kotonoha459@gmail.com");
 
 export {VerificarCorreo};
 
