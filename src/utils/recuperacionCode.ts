@@ -1,6 +1,6 @@
 import { randomInt, createHash } from "node:crypto";
 
-async function CreateCode(correo:string) {
+export default async function CreateCode(correo:string) {
 
     try{
 
@@ -24,4 +24,4 @@ async function CreateCode(correo:string) {
         console.log("Finalizacion de la creacion del codigo de verificacion");
     }
     
-}
+};

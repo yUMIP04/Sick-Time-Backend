@@ -1,7 +1,9 @@
 import express from 'express';
 import { configDotenv } from 'dotenv';
 import cors from 'cors';
-import { VerificarCorreo } from '../models/recuperacion_models';
+import { VerificarCorreo, VerificarExistenciaCodigo, Save_Code } from '../models/recuperacion_models.ts';
+import CreateCode from '../utils/recuperacionCode.ts';
+import { SendMessage } from '../utils/mailer.ts';
 
 configDotenv();
 
@@ -25,9 +27,38 @@ app.post("/solicitarCodigo", async (req, res) => {
         
         } else{
 
-            console.log("🥳 El correo fue eoncontrado en la BD.");
+            console.log("🥳 El correo fue encontrado en la BD.");
 
             console.log("Creando y mandando tu codigo ...");
+
+            const crear_code = await CreateCode(correo);
+
+            if(!crear_code){
+
+                console.log("❌ No se pudo crear el codigo");
+            } else{
+
+                console.log("creando codigo en la ruta ...");
+
+                const verificarCodeExist = await VerificarExistenciaCodigo(verificar_correo.resultado.id_usuario, crear_code.numeros);
+
+                if(verificarCodeExist === false){
+
+                    console.log("Ya se encuentra un codigo igual en la BD");
+
+                } else if ( verificarCodeExist === true){
+
+                    console.log("🥳Guardando el codigo en la BD");
+
+                    await Save_Code(verificar_correo.resultado.id_usuario, crear_code.numeros);
+
+                    console.log("🥳Enviando el correo ...");
+
+                    await SendMessage(correo, verificar_correo.resultado.nombre, crear_code.numeros);
+
+                    console.log("🥳 Se envio el correo.");
+                }
+            }
 
             
         }

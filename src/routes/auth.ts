@@ -1,8 +1,8 @@
 import express from 'express'
 import dotenv from "dotenv";
 import  jwt  from "jsonwebtoken";
-import { Crear_Usuario } from "../models/usuario_models.ts";
-import { Buscar_Usuario } from "../models/usuario_models.ts";
+import { Crear_Usuario } from "../models/usuario_models.js";
+import { Buscar_Usuario } from "../models/usuario_models.js";
 import bcrypt from 'bcrypt';
 import cors from 'cors';
 

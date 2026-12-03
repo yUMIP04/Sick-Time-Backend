@@ -13,9 +13,10 @@ async function VerificarCorreo(correo:string) {
 
         if(consulta.rows.length > 0){
 
+            const resultado =consulta.rows[0];
 
-            return consulta.rows[0];
-
+            return resultado;
+            
         } else {
 
             return false;
@@ -33,6 +34,8 @@ async function VerificarCorreo(correo:string) {
     }
     
 }
+
+await VerificarCorreo("kotonoha459@gmail.com");
 
 export {VerificarCorreo};
 
