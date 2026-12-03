@@ -6,10 +6,11 @@ async function CreateCode(correo:string) {
 
         if(correo.length > 0){
 
-            const numeros = randomInt(100000,200000).toString();
+            const numeros = randomInt(100000, 1000000).toString();
 
             const hasheo = createHash('sha256').update(numeros).digest('hex');
 
+            return {numeros, hasheo};
             
         }
 
@@ -24,5 +25,3 @@ async function CreateCode(correo:string) {
     }
     
 }
-
-await CreateCode("kotonoha459@gmail.com")
