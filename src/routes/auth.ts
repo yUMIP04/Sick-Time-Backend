@@ -1,16 +1,18 @@
 import express from 'express'
 import dotenv from "dotenv";
 import  jwt  from "jsonwebtoken";
-import { Crear_Usuario } from "../models/usuario_models.js";
-import { Buscar_Usuario } from "../models/usuario_models.js";
+import { Crear_Usuario } from "../models/usuario_models.ts";
+import { Buscar_Usuario } from "../models/usuario_models.ts";
 import bcrypt from 'bcrypt';
 import cors from 'cors';
+import router from '../controllers/recuperacionController.ts';
 
 dotenv.config();
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(router);
 const TOKEN_CLAVE = process.env.TOKEN;
 
 /*🌟 API Registro */
