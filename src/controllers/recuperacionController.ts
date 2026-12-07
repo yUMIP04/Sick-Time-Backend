@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { configDotenv } from 'dotenv';
 import cors from 'cors';
-import { VerificarCorreo, VerificarExistenciaCodigo, Save_Code } from '../models/recuperacion_models.ts';
+import { VerificarCorreo, Save_Code } from '../models/recuperacion_models.ts';
 import CreateCode from '../utils/recuperacionCode.ts';
 import { SendMessage } from '../utils/mailer.ts';
 
@@ -13,7 +13,7 @@ router.use(cors());
 
 
 
- router.post("/solicitarCodigo", async (req, res) => {
+ router.post("/api/solicitarCodigo", async (req, res) => {
 
     try{
 
@@ -49,6 +49,8 @@ router.use(cors());
 
                 await SendMessage(correo, verificar_correo.nombre, crear_code.numeros);
 
+                localStorage.setItem("id_usuario", JSON.stringify(verificar_correo.id_usuario));
+
                 return res.status(200).json({ 
                     mensajeExito: "Se envio el correo revisar tu bandeja" 
                 });
@@ -71,6 +73,33 @@ router.use(cors());
 
         console.log("Finalizacion de la ruta solicitar codigo");
     }
+})
+
+/*🌟 VERIFICACION/VALIDACION DEL TOKEN DEL CORREO */
+
+router.post("/api/verificarToken", (req, res) => {
+
+    try{
+        const {token} = req.body;
+
+        
+    }catch(e){
+
+        console.error(`❌Hubo un error al verificar el token: ${e}`);
+
+        return res.status(500).json({
+            mensajeError: "Hubo un error al verificar el token",
+            error: e
+        });
+
+    } finally {
+
+        console.log("Finalizo la tarea de verificar token");
+        return res.status(200).json({
+            mensaje:"Finalizo la tarea de verificar token"
+        })
+    }
+
 })
 
 export default router;
