@@ -1,7 +1,7 @@
 import { randomInt, createHash } from "node:crypto";
 import pool from "../config/connect_SQL.ts";
 
-export default async function CreateCode(correo:string) {
+async function CreateCode(correo:string) {
 
     try{
 
@@ -27,15 +27,17 @@ export default async function CreateCode(correo:string) {
     
 };
 
+export {CreateCode};
+
 /*🌟Comprar Codigos */
 
-async function ComparerCode(id_usuario: number, codigo:any) {
+async function ComparerCode( codigo:any) {
 
     try{
 
         const codigo_hash = createHash('sha256').update(codigo).digest('hex');
 
-        const consulta = await pool.query("SELECT id_usuario codigo FROM codigos_recuperacion WHERE id_usuario = $1 AND codigo = $2",[id_usuario, codigo_hash]);
+        const consulta = await pool.query("SELECT id_usuario, codigo FROM codigos_recuperacion WHERE codigo = $1",[ codigo_hash]);
 
         const resultado = consulta.rows[0];
 
@@ -50,7 +52,28 @@ async function ComparerCode(id_usuario: number, codigo:any) {
 
     }finally{
 
-        console.log("🌟 Finalizo la tarea de comprar codigo.");
+        console.log("🌟 Finalizo la tarea de comparar codigo.");
 
     }
+}
+export {ComparerCode};
+
+/*🌟 CAMBIO DE CONTRASEÑA */
+
+async function UpdatePass(correo:string, pass: string) {
+
+    try{
+
+        const consulta = await pool.query("");
+
+    }catch(e){
+
+        console.error(`Hubo un error al cambiar la contraseña: ${e}`);
+        throw e;
+
+    }finally{
+
+        console.log("🌟Termino el proceso de cambio de password.");
+    }
+    
 }

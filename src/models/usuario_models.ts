@@ -68,6 +68,7 @@ tiempo_enfermedad: string, medicamentos:string){
     }
 }
 
+
 export {Crear_Usuario}
 
 /*INICIO SESION / BUSCAR USUARIO */

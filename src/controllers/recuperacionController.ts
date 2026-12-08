@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { configDotenv } from 'dotenv';
 import cors from 'cors';
 import { VerificarCorreo, Save_Code } from '../models/recuperacion_models.ts';
-import CreateCode from '../utils/recuperacionCode.ts';
+import {CreateCode, ComparerCode} from '../utils/recuperacionCode.ts';
 import { SendMessage } from '../utils/mailer.ts';
 
 configDotenv();
@@ -49,7 +49,7 @@ router.use(cors());
 
                 await SendMessage(correo, verificar_correo.nombre, crear_code.numeros);
 
-                localStorage.setItem("id_usuario", JSON.stringify(verificar_correo.id_usuario));
+                
 
                 return res.status(200).json({ 
                     mensajeExito: "Se envio el correo revisar tu bandeja" 
@@ -59,7 +59,6 @@ router.use(cors());
             
         }
 
-        
     }catch(e){
 
         console.error(`Hubo un error en la ruta para solicitar el codigo: ${e}`);
@@ -77,12 +76,19 @@ router.use(cors());
 
 /*🌟 VERIFICACION/VALIDACION DEL TOKEN DEL CORREO */
 
-router.post("/api/verificarToken", (req, res) => {
+router.post("/api/verificarToken", async (req, res) => {
 
     try{
         const {token} = req.body;
 
-        
+        console.log("🗣️ comparando Token ...");
+        await ComparerCode(token);
+
+
+        return res.status(200).json({
+            mensajeExito: "Se encontro una coincidencia"
+        });
+
     }catch(e){
 
         console.error(`❌Hubo un error al verificar el token: ${e}`);
@@ -95,11 +101,14 @@ router.post("/api/verificarToken", (req, res) => {
     } finally {
 
         console.log("Finalizo la tarea de verificar token");
-        return res.status(200).json({
-            mensaje:"Finalizo la tarea de verificar token"
-        })
     }
 
+});
+
+/*🌟CAMBIO DE CONTRASEÑA */
+
+router.put("/api/CambioContraseña", async (req, res) => {
+    
 })
 
 export default router;
