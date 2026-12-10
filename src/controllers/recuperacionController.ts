@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { configDotenv } from 'dotenv';
 import cors from 'cors';
 import { VerificarCorreo, Save_Code } from '../models/recuperacion_models.ts';
-import {CreateCode, ComparerCode} from '../utils/recuperacionCode.ts';
+import {CreateCode, ComparerCode,  UpdatePass} from '../utils/recuperacionCode.ts';
 import { SendMessage } from '../utils/mailer.ts';
 
 configDotenv();
@@ -107,8 +107,39 @@ router.post("/api/verificarToken", async (req, res) => {
 
 /*🌟CAMBIO DE CONTRASEÑA */
 
-router.put("/api/CambioContraseña", async (req, res) => {
+router.put("/api/CambioContrasena", async (req, res) => {
     
+    try{
+
+        const {correo, pass_new} = req.body;
+
+        const passUpdate = await UpdatePass(correo, pass_new);
+
+        if(passUpdate){
+
+            console.log("🗣️ Haciendo el cambio de contraseña...");
+
+            return res.status(201).json({
+                MensajeExito: "Se hizo el cambio de contraseña exitoso",
+                pass : passUpdate.valueOf(),
+                correo_user: correo
+            });
+        }
+
+    }catch(e){
+
+        console.error(`❌ Hubo un error con la API para cambio de contraseña: ${e}`);
+
+        return res.status(500).json({
+            MensajeError: "Hubo un error al cambiar la contraseña",
+            error: e
+        });
+
+    }finally{
+
+        console.log("🌟 Finalizacion de la API para el cambio de contraseña.");
+
+    }
 })
 
 export default router;

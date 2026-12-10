@@ -85,9 +85,6 @@ app.post("/api/login", async ( req, res) =>{
 
                 const TOKEN = jwt.sign(payload,TOKEN_CLAVE as string);
 
-                localStorage.setItem("datos_usuarios", JSON.stringify(user));
-                localStorage.setItem("token", JSON.stringify(TOKEN));
-
                 return res.status(200).json({
                     MensajeExito : "¡Inicio de Sesion Exitoso!",
                     Token: TOKEN
