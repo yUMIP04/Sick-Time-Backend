@@ -1,5 +1,6 @@
 import { randomInt, createHash } from "node:crypto";
 import pool from "../config/connect_SQL.ts";
+import bcrypt from "bcrypt";
 
 async function CreateCode(correo:string) {
 
@@ -64,7 +65,23 @@ async function UpdatePass(correo:string, pass: string) {
 
     try{
 
-        const consulta = await pool.query("");
+        const passHasheada = await bcrypt.hash(pass, 10); 
+
+        const consulta = await pool.query("UPDATE usuarios SET contrasena = $1 WHERE correo = $2", [passHasheada, correo]);
+
+        const resultado = consulta.rowCount ?? 0;
+
+        if( resultado){
+
+               console.log("Hubo filas afectadas.");
+            return true;
+
+
+        } else {
+
+            return false;
+
+        }
 
     }catch(e){
 
@@ -77,3 +94,5 @@ async function UpdatePass(correo:string, pass: string) {
     }
     
 }
+
+export {UpdatePass};
